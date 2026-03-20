@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="#0f1117"/>
+
+  <!-- Speech bubble body -->
+  <path d="M12 14 C12 10 16 8 20 8 L44 8 C48 8 52 10 52 14 L52 36 C52 40 48 42 44 42 L36 42 L30 54 L26 42 L20 42 C16 42 12 40 12 36 Z"
+        fill="#1a1d27" stroke="#2e3244" stroke-width="1.5"/>
+
+  <!-- Grid of dots (bulk symbol) -->
+  <circle cx="22" cy="21" r="2.2" fill="#4f8ef7"/>
+  <circle cx="32" cy="21" r="2.2" fill="#4f8ef7"/>
+  <circle cx="42" cy="21" r="2.2" fill="#4f8ef7"/>
+  <circle cx="22" cy="29" r="2.2" fill="#4f8ef7" opacity="0.7"/>
+  <circle cx="32" cy="29" r="2.2" fill="#4f8ef7" opacity="0.7"/>
+  <circle cx="42" cy="29" r="2.2" fill="#4f8ef7" opacity="0.7"/>
+
+  <!-- Lightning bolt accent -->
+  <path d="M34 16 L29 26 L33 26 L28 36 L37 23 L33 23 Z" fill="#ffffff" opacity="0.9"/>
+</svg>

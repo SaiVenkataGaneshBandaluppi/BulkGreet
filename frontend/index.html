@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BulkGreet — Bulk WhatsApp Messaging</title>
+  <link rel="stylesheet" href="/frontend/style.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <img src="/assets/logo.svg" alt="BulkGreet Logo" />
+  <h1>BulkGreet</h1>
+  <span class="version">v1.0</span>
+</header>
+
+<main class="app-main">
+
+  <!-- Step 1: CSV Upload -->
+  <section class="card" id="section-upload">
+    <div class="card-header">
+      <span class="step-badge">1</span>
+      <span class="card-title">Upload Contacts</span>
+    </div>
+
+    <div class="upload-area" id="upload-area">
+      <label class="upload-label" for="csv-input">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+        <span>Click to select a CSV file or drag and drop here</span>
+        <span class="upload-hint">Required columns: name, phone (with country code)</span>
+      </label>
+      <input type="file" id="csv-input" accept=".csv" />
+    </div>
+
+    <div id="upload-error" class="alert alert-error hidden"></div>
+
+    <div id="csv-preview" class="hidden">
+      <div class="stats-row">
+        <span class="stat-badge stat-valid" id="count-valid">0 valid</span>
+        <span class="stat-badge stat-invalid" id="count-invalid">0 invalid</span>
+      </div>
+
+      <div class="table-wrapper" id="table-wrapper">
+        <table id="contacts-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="contacts-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Message Template -->
+  <section class="card hidden" id="section-template">
+    <div class="card-header">
+      <span class="step-badge">2</span>
+      <span class="card-title">Message Template</span>
+    </div>
+
+    <div class="template-grid">
+      <div>
+        <label for="template-input">Write your message — use {name} for personalisation</label>
+        <textarea id="template-input" placeholder="Hello {name}, this is a personalised message for you."></textarea>
+        <div class="char-counter"><span id="char-count">0</span> characters</div>
+      </div>
+
+      <div>
+        <div class="preview-label">Live preview (first contact)</div>
+        <div class="preview-box" id="message-preview">Your preview will appear here as you type.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: Send Options -->
+  <section class="card hidden" id="section-options">
+    <div class="card-header">
+      <span class="step-badge">3</span>
+      <span class="card-title">Send Options</span>
+    </div>
+
+    <label>Delay between messages</label>
+    <div class="slider-row">
+      <input type="range" id="delay-slider" min="5" max="30" value="10" step="1" />
+      <span class="slider-value"><span id="delay-value">10</span>s</span>
+    </div>
+    <div class="time-estimate" id="time-estimate"></div>
+
+    <div class="alert alert-warning" style="margin-top: 16px;">
+      A minimum delay of 5 seconds between messages is enforced. Sending too fast risks your WhatsApp account being temporarily or permanently banned.
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button class="btn btn-primary" id="btn-send" disabled>
+        Start Sending
+      </button>
+    </div>
+  </section>
+
+  <!-- Step 4: Progress -->
+  <section class="card hidden" id="section-progress">
+    <div class="card-header">
+      <span class="step-badge">4</span>
+      <span class="card-title">Progress</span>
+    </div>
+
+    <div id="qr-alert" class="alert alert-info hidden">
+      A browser window has opened. Scan the QR code in WhatsApp Web to continue. This is only required once — your session will be saved.
+    </div>
+
+    <div class="progress-section">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem;">
+        <span id="progress-label">Waiting...</span>
+        <span id="progress-count" style="color: var(--text-muted);">0 / 0</span>
+      </div>
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <div class="progress-log" id="progress-log"></div>
+    </div>
+  </section>
+
+  <!-- Step 5: Results -->
+  <section class="card hidden" id="section-results">
+    <div class="card-header">
+      <span class="step-badge">5</span>
+      <span class="card-title">Results</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="number num-total" id="result-total">0</div>
+        <div class="label">Total</div>
+      </div>
+      <div class="summary-stat">
+        <div class="number num-sent" id="result-sent">0</div>
+        <div class="label">Sent</div>
+      </div>
+      <div class="summary-stat">
+        <div class="number num-failed" id="result-failed">0</div>
+        <div class="label">Failed</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="btn btn-secondary" id="btn-download" disabled>Download Results CSV</button>
+      <button class="btn btn-secondary" id="btn-reset">Start Over</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="/frontend/app.js"></script>
+</body>
+</html>
